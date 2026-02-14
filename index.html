@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose: #c4556e;
+            --deep-rose: #8b2942;
+            --blush: #f5e6e0;
+            --cream: #fdf8f5;
+            --gold: #c9a96e;
+            --dark: #2a1a1f;
+            --wine: #722f37;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--deep-rose);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-heart {
+            width: 60px; height: 60px;
+            position: relative;
+            animation: heartPulse 1s ease-in-out infinite;
+        }
+        .preloader-heart::before,
+        .preloader-heart::after {
+            content: '';
+            position: absolute;
+            width: 60px; height: 60px;
+            background: var(--blush);
+            border-radius: 50% 50% 0 0;
+        }
+        .preloader-heart::before {
+            left: -15px;
+            transform: rotate(-45deg);
+            transform-origin: bottom right;
+        }
+        .preloader-heart::after {
+            left: 15px;
+            transform: rotate(45deg);
+            transform-origin: bottom left;
+        }
+        .preloader-text {
+            color: var(--blush);
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== FLOATING HEARTS BACKGROUND ===== */
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .fheart {
+            position: absolute;
+            bottom: -10%;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            color: var(--rose);
+            font-size: 20px;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-110vh) rotate(720deg) scale(0.3); opacity: 0; }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--deep-rose) 0%, var(--wine) 40%, var(--rose) 100%);
+            overflow: hidden;
+            z-index: 2;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 70%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 0 20px;
+        }
+        .hero-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideUp 1s ease 0.5s forwards;
+        }
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 7rem);
+            color: var(--blush);
+            font-weight: 400;
+            line-height: 1.2;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: slideUp 1.2s ease 0.8s forwards;
+        }
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: rgba(245,230,224,0.8);
+            font-style: italic;
+            font-weight: 300;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: slideUp 1.2s ease 1.2s forwards;
+        }
+        .hero-line {
+            width: 80px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto;
+            opacity: 0;
+            animation: expandLine 1.5s ease 1.5s forwards;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--blush);
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: slideUp 1s ease 2s forwards;
+        }
+        .scroll-hint::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes expandLine {
+            from { width: 0; opacity: 0; }
+            to { width: 80px; opacity: 1; }
+        }
+        @keyframes scrollLine {
+            0%, 100% { transform: scaleY(1); opacity: 0.5; }
+            50% { transform: scaleY(1.5); opacity: 1; }
+        }
+
+        /* ===== LETTER SECTION ===== */
+        .letter-section {
+            position: relative;
+            z-index: 2;
+            padding: 120px 20px;
+            text-align: center;
+            background: var(--cream);
+        }
+        .letter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s ease;
+        }
+        .letter-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .letter-container h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--deep-rose);
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: var(--dark);
+            font-weight: 300;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .letter-text p {
+            margin-bottom: 20px;
+        }
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px auto;
+            color: var(--gold);
+        }
+        .ornament-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+        }
+        .ornament-heart {
+            font-size: 14px;
+            color: var(--rose);
+        }
+
+        /* ===== FEATURED PHOTO ===== */
+        .featured-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+        }
+        .featured-photo {
+            max-width: 500px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1.2s ease;
+        }
+        .featured-photo.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .featured-photo img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(139,41,66,0.25);
+        }
+        .featured-caption {
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            position: relative;
+            z-index: 2;
+            padding: 100px 20px;
+            background: var(--blush);
+        }
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .gallery-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-header h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--deep-rose);
+            font-weight: 400;
+        }
+        .gallery-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            columns: 3;
+            column-gap: 20px;
+        }
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, transparent 50%, rgba(139,41,66,0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ===== TIMELINE SECTION ===== */
+        .timeline-section {
+            position: relative;
+            z-index: 2;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--deep-rose), var(--wine));
+        }
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .timeline-header h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--blush);
+            font-weight: 400;
+        }
+        .timeline-header .section-label {
+            color: var(--gold);
+        }
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: var(--gold);
+            opacity: 0.4;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .timeline-content {
+            width: 45%;
+            padding: 30px;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+        }
+        .timeline-dot {
+            width: 10%;
+            display: flex;
+            justify-content: center;
+        }
+        .timeline-dot::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--blush);
+        }
+        .timeline-img {
+            width: 45%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .timeline-img img {
+            width: 100%;
+            display: block;
+        }
+        .timeline-content h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--blush);
+            margin-bottom: 8px;
+        }
+        .timeline-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            color: rgba(245,230,224,0.7);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* ===== QUOTE SECTION ===== */
+        .quote-section {
+            position: relative;
+            z-index: 2;
+            padding: 120px 20px;
+            background: var(--cream);
+            text-align: center;
+        }
+        .quote-container {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .quote-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--rose);
+            opacity: 0.3;
+            line-height: 0.5;
+            margin-bottom: 20px;
+        }
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-style: italic;
+            color: var(--dark);
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        /* ===== BABY PHOTO SECTION ===== */
+        .baby-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 100%);
+            text-align: center;
+        }
+        .baby-container {
+            max-width: 400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .baby-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .baby-container img {
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 20px 60px rgba(139,41,66,0.2);
+            border: 6px solid white;
+        }
+        .baby-caption {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+            margin-top: 25px;
+        }
+        .baby-subcaption {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--rose);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        /* ===== PROMISES SECTION ===== */
+        .promises-section {
+            position: relative;
+            z-index: 2;
+            padding: 100px 20px;
+            background: var(--blush);
+            text-align: center;
+        }
+        .promises-header {
+            margin-bottom: 60px;
+        }
+        .promises-header h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--deep-rose);
+        }
+        .promises-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .promise-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(139,41,66,0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .promise-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .promise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(139,41,66,0.15);
+        }
+        .promise-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .promise-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--deep-rose);
+            margin-bottom: 10px;
+        }
+        .promise-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            color: #666;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* ===== CLOSING SECTION ===== */
+        .closing-section {
+            position: relative;
+            z-index: 2;
+            padding: 120px 20px;
+            background: linear-gradient(135deg, var(--deep-rose) 0%, var(--wine) 50%, #1a0a10 100%);
+            text-align: center;
+            overflow: hidden;
+        }
+        .closing-content {
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .closing-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .closing-content h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            color: var(--blush);
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        .closing-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: rgba(245,230,224,0.7);
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+        .closing-photo {
+            max-width: 350px;
+            margin: 0 auto 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(201,169,110,0.4);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+        }
+        .closing-photo img {
+            width: 100%;
+            display: block;
+        }
+        .forever-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 40px;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(26,10,16,0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 85%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.5s ease;
+        }
+        .lightbox.active img {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(245,230,224,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blush);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .lightbox-close:hover {
+            background: rgba(245,230,224,0.1);
+        }
+
+        /* ===== SPARKLE CURSOR ===== */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 12px;
+            animation: sparkleAnim 1s ease forwards;
+        }
+        @keyframes sparkleAnim {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(180deg) translateY(-40px); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                columns: 2;
+                column-gap: 12px;
+            }
+            .gallery-item {
+                margin-bottom: 12px;
+            }
+            .timeline::before { display: none; }
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+            }
+            .timeline-content,
+            .timeline-img,
+            .timeline-dot {
+                width: 100%;
+            }
+            .timeline-content {
+                text-align: center !important;
+                padding: 20px 0;
+            }
+            .timeline-dot { margin: 10px 0; }
+            .closing-photo { max-width: 250px; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                columns: 1;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-heart"></div>
+    <div class="preloader-text">Loading our love story...</div>
+</div>
+
+<!-- FLOATING HEARTS -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-close">&times;</div>
+    <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-date">14 February 2026</div>
+        <h1>Happy Valentine's Day</h1>
+        <div class="hero-line"></div>
+        <div class="hero-subtitle">To the most beautiful soul in my universe</div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ===== LOVE LETTER ===== -->
+<section class="letter-section">
+    <div class="letter-container" data-animate>
+        <div class="section-label">A Letter For You</div>
+        <h2>My Dearest Love</h2>
+        <div class="letter-text">
+            <p>Every moment I spend with you feels like a page from the most beautiful story ever written. Your smile lights up my darkest days, your laughter is the melody my heart beats to.</p>
+            <p>In your eyes, I found my home. In your arms, I found my peace. In your heart, I found my forever.</p>
+            <p>This Valentine's Day, I want you to know that you are not just my love, you are my entire world. Every photo we take, every memory we share, every second beside you is a treasure I hold close to my heart.</p>
+            <p>You are my today and all of my tomorrows.</p>
+        </div>
+        <div class="ornament">
+            <div class="ornament-line"></div>
+            <div class="ornament-heart">&#10084;</div>
+            <div class="ornament-line"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED PHOTO ===== -->
+<section class="featured-section">
+    <div class="featured-photo" data-animate>
+        <img src="p4.jpeg" alt="Her beautiful portrait">
+        <div class="featured-caption">The Most Beautiful Girl in the World</div>
+    </div>
+</section>
+
+<!-- ===== PHOTO GALLERY ===== -->
+<section class="gallery-section">
+    <div class="gallery-header" data-animate>
+        <div class="section-label">Our Memories</div>
+        <h2>Moments With You</h2>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item" data-animate onclick="openLightbox('p1.jpeg')">
+            <img src="p1.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p12.jpeg')">
+            <img src="p12.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p3.jpeg')">
+            <img src="p3.jpeg" alt="Her">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p5.jpeg')">
+            <img src="p5.jpeg" alt="Her portrait">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p7.jpeg')">
+            <img src="p7.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p9.jpeg')">
+            <img src="p9.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p13.jpeg')">
+            <img src="p13.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p14.jpeg')">
+            <img src="p14.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p2.jpeg')">
+            <img src="p2.jpeg" alt="Her">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p16.jpeg')">
+            <img src="p16.jpeg" alt="Together">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('65.jpeg')">
+            <img src="65.jpeg" alt="Flowers">
+        </div>
+        <div class="gallery-item" data-animate onclick="openLightbox('p15.jpeg')">
+            <img src="p15.jpeg" alt="Together">
+        </div>
+    </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="timeline-section">
+    <div class="timeline-header" data-animate>
+        <div class="section-label">Our Journey</div>
+        <h2>Every Chapter With You</h2>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item" data-animate>
+            <div class="timeline-content">
+                <h3>The First Glance</h3>
+                <p>The moment I saw you, I knew my life was about to change forever. Something magical happened that day.</p>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-img">
+                <img src="p3.jpeg" alt="">
+            </div>
+        </div>
+        <div class="timeline-item" data-animate>
+            <div class="timeline-content">
+                <h3>Falling For You</h3>
+                <p>Every conversation, every laugh, every stolen glance... I was falling deeper and deeper in love with you.</p>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-img">
+                <img src="p8.jpeg" alt="">
+            </div>
+        </div>
+        <div class="timeline-item" data-animate>
+            <div class="timeline-content">
+                <h3>Hand in Hand</h3>
+                <p>When your hand found mine, the whole world faded away. Just you and me, together.</p>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-img">
+                <img src="p18.jpeg" alt="">
+            </div>
+        </div>
+        <div class="timeline-item" data-animate>
+            <div class="timeline-content">
+                <h3>Building Our World</h3>
+                <p>Every moment together becomes a precious memory. Our story keeps getting more beautiful with each passing day.</p>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-img">
+                <img src="p10.jpeg" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== QUOTE ===== -->
+<section class="quote-section">
+    <div class="quote-container" data-animate>
+        <div class="quote-mark">&ldquo;</div>
+        <div class="quote-text">
+            I have found the one whom my soul loves. In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.
+        </div>
+        <div class="ornament">
+            <div class="ornament-line"></div>
+            <div class="ornament-heart">&#10084;</div>
+            <div class="ornament-line"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BABY PHOTO ===== -->
+<section class="baby-section">
+    <div class="baby-container" data-animate>
+        <div class="section-label">Precious</div>
+        <img src="p19.jpeg" alt="Baby photo">
+        <div class="baby-caption">The Cutest Little Angel</div>
+        <div class="baby-subcaption">You've always been the most adorable soul</div>
+    </div>
+</section>
+
+<!-- ===== PROMISES ===== -->
+<section class="promises-section">
+    <div class="promises-header" data-animate>
+        <div class="section-label">From My Heart</div>
+        <h2>My Promises To You</h2>
+    </div>
+    <div class="promises-grid">
+        <div class="promise-card" data-animate>
+            <div class="promise-icon">&#10084;</div>
+            <h3>To Love You</h3>
+            <p>Endlessly, unconditionally, and with every fibre of my being, today and forever.</p>
+        </div>
+        <div class="promise-card" data-animate>
+            <div class="promise-icon">&#9733;</div>
+            <h3>To Protect You</h3>
+            <p>To be your safe place, your shelter from every storm, and your strongest support.</p>
+        </div>
+        <div class="promise-card" data-animate>
+            <div class="promise-icon">&#8734;</div>
+            <h3>To Choose You</h3>
+            <p>Every single day, in every single lifetime, it will always be you.</p>
+        </div>
+        <div class="promise-card" data-animate>
+            <div class="promise-icon">&#9825;</div>
+            <h3>To Make You Smile</h3>
+            <p>Because your happiness is the most important thing in my world.</p>
+        </div>
+        <div class="promise-card" data-animate>
+            <div class="promise-icon">&#127801;</div>
+            <h3>To Cherish You</h3>
+            <p>Every laugh, every tear, every quiet moment, I will treasure them all.</p>
+        </div>
+        <div class="promise-card" data-animate>
+            <div class="promise-icon">&#128142;</div>
+            <h3>To Grow With You</h3>
+            <p>Side by side, building our beautiful story one magical day at a time.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing-section">
+    <div class="closing-content" data-animate>
+        <div class="closing-photo">
+            <img src="p11.jpeg" alt="Close up">
+        </div>
+        <h2>Forever Yours</h2>
+        <p>In this life and every life after, my heart belongs to you and only you.</p>
+        <div class="ornament">
+            <div class="ornament-line" style="background: var(--gold)"></div>
+            <div class="ornament-heart" style="color: var(--gold)">&#10084;</div>
+            <div class="ornament-line" style="background: var(--gold)"></div>
+        </div>
+        <div class="forever-text">Happy Valentine's Day, My Love</div>
+    </div>
+</section>
+
+<script>
+    // === PRELOADER ===
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('hidden');
+        }, 1500);
+    });
+
+    // === FLOATING HEARTS ===
+    const heartsContainer = document.getElementById('floatingHearts');
+    const heartSymbols = ['\u2764', '\u2665', '\u2661', '\u2763', '\u2766'];
+    function createFloatingHeart() {
+        const heart = document.createElement('span');
+        heart.className = 'fheart';
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        heart.style.animationDelay = Math.random() * 2 + 's';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 18000);
+    }
+    setInterval(createFloatingHeart, 600);
+
+    // === SCROLL ANIMATIONS ===
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+    // === LIGHTBOX ===
+    function openLightbox(src) {
+        const lb = document.getElementById('lightbox');
+        document.getElementById('lightboxImg').src = src;
+        lb.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+
+    // === SPARKLE TRAIL ON MOUSE MOVE ===
+    let sparkleTimeout;
+    document.addEventListener('mousemove', (e) => {
+        clearTimeout(sparkleTimeout);
+        sparkleTimeout = setTimeout(() => {
+            const sparkle = document.createElement('span');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.color = `hsl(${340 + Math.random() * 30}, 70%, ${60 + Math.random() * 20}%)`;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }, 50);
+    });
+
+    // === PARALLAX FOR HERO ===
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero-content');
+        if (hero && scrolled < window.innerHeight) {
+            hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            hero.style.opacity = 1 - (scrolled / window.innerHeight);
+        }
+    });
+</script>
+
+</body>
+</html>
